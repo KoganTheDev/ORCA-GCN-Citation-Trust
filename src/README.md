@@ -37,10 +37,14 @@ See PRD §5.2–5.4.
 Set `JOURNAL_IDS` (OpenAlex source IDs) and `FIELD_ID` in Cell 1. The report
 (`caif_report.json`) gives CAIF, NCAIF, the Z gate and a `verdict` based on the
 self-citation and single-donor flags. Results are saved in
-`MyDrive/ORCA-GCN/caches/orca_gcn_caif_v3` on Colab, otherwise in
-`orca_gcn_caif_v3` in the working directory. OpenAlex answers are cached in
+`MyDrive/ORCA-GCN/caches/orca_gcn_caif` on Colab, otherwise in
+`orca_gcn_caif` in the working directory. OpenAlex answers are cached in
 `MyDrive/ORCA-GCN/caches/openalex_cache` on Colab, or locally in
 `$OPENALEX_CACHE` (default `~/orca_eval_runs/openalex_cache`).
+
+Saved steps are reused by file name, with no check against the settings: delete
+the results folder after changing the journal, years or sampling settings. The
+folder can be a link to a copy kept elsewhere, such as a mounted Drive folder.
 
 ## Local development
 
