@@ -32,6 +32,15 @@ Recommended runtime tier: **L4** for routine runs, **A100 40GB** (bought for
 its 12 vCPUs, not its tensor cores) for the reported strict-null-model run.
 See PRD §5.2–5.4.
 
+## Settings and output
+
+Set `JOURNAL_IDS` (OpenAlex source IDs) and `FIELD_ID` in Cell 1. The report
+(`caif_report.json`) gives CAIF, NCAIF, the Z gate and a `verdict` based on the
+self-citation and single-donor flags. Results are saved in `orca_gcn_caif_v3`
+(on Drive in Colab, otherwise the working directory). OpenAlex answers are cached
+in `MyDrive/openalex_cache` on Colab, or locally in `$OPENALEX_CACHE`
+(default `~/orca_eval_runs/openalex_cache`).
+
 ## Local development
 
 `requirements.txt` pins the same dependencies for local editing/linting, but
