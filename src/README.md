@@ -7,15 +7,15 @@ its field.
 
 ## What it reports
 
-| Value | Meaning |
-|---|---|
+| <div align="center">Value</div> | <div align="center">Meaning</div> |
+|:---|:---|
 | CAIF | summed trust weight of the citations received, per paper |
 | NCAIF | CAIF divided by the mean CAIF of the field peers |
 | `verdict` | the manipulation answer, based on the two flags below |
 | `decision` | Z gate: `PUBLISH` if Z >= 1.96 against shuffled citation graphs, else `FLAGGED` |
 
-| `verdict` | When |
-|---|---|
+| <div align="center">`verdict`</div> | <div align="center">When</div> |
+|:---|:---|
 | `MANIPULATION SUSPECTED` | the self-citation flag or the single-donor flag is on |
 | `NO FIELD BASELINE` | no flag, and fewer than 2 field peers |
 | `NO MANIPULATION SIGNAL` | no flag |
@@ -30,8 +30,8 @@ get weight 0 in CAIF.
 
 ## Pipeline
 
-| Notebook cells | Step |
-|---|---|
+| <div align="center">Notebook cells</div> | <div align="center">Step</div> |
+|:---|:---|
 | 0-2 | setup, settings, utilities |
 | 3-5 | download from OpenAlex, build the graph and the input streams |
 | 6-10 | curvature, text embeddings, time score, GCN, fusion |
@@ -87,8 +87,8 @@ which is most of the free daily budget.
 
 All settings are in the `Config` class in Cell 1.
 
-| Setting | Default | Meaning |
-|---|---|---|
+| <div align="center">Setting</div> | <div align="center">Default</div> | <div align="center">Meaning</div> |
+|:---|:---|:---|
 | `JOURNAL_IDS` | `("S137773608",)` (Nature) | OpenAlex source ID |
 | `JOURNAL_NAME` | `None` | if set, looked up and used instead of the ID |
 | `FIELD_ID` | `27` (Medicine) | field of the peers; `None` takes the papers' majority field |
@@ -105,8 +105,8 @@ When you change the journal, change `FIELD_ID` too.
 On Colab, results go to `MyDrive/ORCA-GCN/caches/orca_gcn_caif`. A local run
 picks its folder in Cell 0:
 
-| Order | Folder | Used when |
-|---|---|---|
+| <div align="center">Order</div> | <div align="center">Folder</div> | <div align="center">Used when</div> |
+|:---|:---|:---|
 | 1 | `$ORCA_DRIVE_CACHE` | it is set and holds saved steps (`raw_works.pkl`) |
 | 2 | `$ORCA_LOCAL_CACHE`, default `orca_gcn_caif` next to the notebook | otherwise |
 
@@ -117,8 +117,8 @@ made with other settings stops the run; the next folder is not tried.
 To set the variables for the kernel, add them to the `env` block of its
 `kernel.json` (find it with `jupyter kernelspec list`).
 
-| File | Content |
-|---|---|
+| <div align="center">File</div> | <div align="center">Content</div> |
+|:---|:---|
 | `caif_report.json` | the result |
 | `test_report.json` | the 18 tests |
 | `edge_audit.parquet` | signals and trust weight of every citation |
@@ -156,8 +156,8 @@ Each code cell is described in the text cell above it. `[BOOK ...]` tags refer t
 
 Added during evaluation:
 
-| Area | Change |
-|---|---|
+| <div align="center">Area</div> | <div align="center">Change</div> |
+|:---|:---|
 | Download | shared cache of OpenAlex answers; optional citation budget |
 | Sampling | random papers and citers, scaled by exact totals; exact journal paper count |
 | Training | deterministic kernels and fixed start weights; optional weak-label rules |
