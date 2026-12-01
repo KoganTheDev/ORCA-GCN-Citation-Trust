@@ -149,6 +149,18 @@ packages and connects Drive. This version has not been tested on Colab yet.
 
 ## Notes on the code
 
-Comments tagged `EVAL<n>` mark changes made during evaluation that go beyond the
-original design. `[BOOK ...]` comments refer to `ORCA-GCN-project-book.docx` in
-the repository root. Comments also mention a PRD, which is not in the repository.
+Each code cell is described in the text cell above it. `[BOOK ...]` tags refer to
+`ORCA-GCN-project-book.docx` in the repository root.
+
+## Changes beyond the original design
+
+Added during evaluation:
+
+| Area | Change |
+|---|---|
+| Download | shared cache of OpenAlex answers; optional citation budget |
+| Sampling | random papers and citers, scaled by exact totals; exact journal paper count |
+| Training | deterministic kernels and fixed start weights; optional weak-label rules |
+| Metric | self-citations get weight 0; thin and capped peers left out of the field mean |
+| Verdict | self-citation (Wilson bound) and single-donor flags; verdict separate from the Z gate |
+| Run | parallel null model, device setting, provenance and extra fields in the report |
