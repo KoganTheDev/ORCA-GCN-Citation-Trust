@@ -102,9 +102,20 @@ When you change the journal, change `FIELD_ID` too.
 
 ## Saved results
 
-Results go to `orca_gcn_caif` next to the notebook, or to
-`MyDrive/ORCA-GCN/caches/orca_gcn_caif` on Colab. The folder can be a link to a
-copy kept elsewhere, such as a mounted Drive folder.
+On Colab, results go to `MyDrive/ORCA-GCN/caches/orca_gcn_caif`. A local run
+picks its folder in Cell 0:
+
+| Order | Folder | Used when |
+|---|---|---|
+| 1 | `$ORCA_DRIVE_CACHE` | it is set and holds saved steps (`raw_works.pkl`) |
+| 2 | `$ORCA_LOCAL_CACHE`, default `orca_gcn_caif` next to the notebook | otherwise |
+
+If the chosen folder has no saved steps, the run downloads the data and saves it
+there. Reports are written to the chosen folder. A folder that holds saved steps
+made with other settings stops the run; the next folder is not tried.
+
+To set the variables for the kernel, add them to the `env` block of its
+`kernel.json` (find it with `jupyter kernelspec list`).
 
 | File | Content |
 |---|---|
@@ -128,7 +139,7 @@ The `.pkl` files can run code when loaded, so only load folders you created. A
 folder made on a GPU needs a GPU to load.
 
 OpenAlex answers are cached separately, in `$OPENALEX_CACHE` (default
-`~/orca_eval_runs/openalex_cache`) or `MyDrive/ORCA-GCN/caches/openalex_cache`
+`openalex_cache` next to the notebook) or `MyDrive/ORCA-GCN/caches/openalex_cache`
 on Colab, and are reused for 30 days.
 
 ## Colab

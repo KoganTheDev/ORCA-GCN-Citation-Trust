@@ -4,3 +4,6 @@ phase_B_yuval_remove&clean_later
 .claude/
 to_review/
 validation_bench/
+/cache/
+orca_gcn_caif/
+openalex_cache/
