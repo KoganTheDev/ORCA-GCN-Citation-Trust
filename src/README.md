@@ -113,14 +113,16 @@ copy kept elsewhere, such as a mounted Drive folder.
 | `edge_audit.parquet` | signals and trust weight of every citation |
 | `sweep.csv`, `sweep_summary.json` | calibration sweep |
 | `cfg_<hash>.json` | the settings of a run, without the key |
+| `cache_settings.json` | the settings the saved steps were made with |
 | `peer_sizes.log` | size of each downloaded peer |
 | `*.pkl` | saved steps |
 
-> **Warning: saved steps are reused by file name, with no check against the
-> settings.** After changing the journal, field, years, sampling or model
-> settings, point `CACHE_ROOT` in Cell 0 at a new folder. Otherwise the run
-> loads the old data and still finishes normally, and the report can show the
-> new settings beside the old results.
+**One folder holds the results of one set of settings.** The settings behind the
+saved steps are recorded in `cache_settings.json`. If you change the journal,
+field, years, sampling or model settings, Cell 1 stops and names what differs;
+point `CACHE_ROOT` in Cell 0 at a new folder. Settings that only affect the final
+report (flag thresholds, Z threshold, null model) and how the work runs (device,
+timeouts, workers, API cache, sweep) can change without a new folder.
 
 The `.pkl` files can run code when loaded, so only load folders you created. A
 folder made on a GPU needs a GPU to load.
